@@ -10,64 +10,57 @@ Enforce a naming pattern for mixin names in `@mixin` declarations. Default enfor
 
 ---
 
-## BAD (default: kebab-case)
+## BAD: camelCase
 
 ```sass
-// camelCase
 =flexCenter
   display: flex
   align-items: center
   justify-content: center
 ```
 
-## BAD
+## BAD: snake_case
 
 ```sass
-// snake_case
 =flex_center
   display: flex
 ```
 
-## BAD
+## BAD: PascalCase
 
 ```sass
-// PascalCase
 =FlexCenter
   display: flex
 ```
 
-## BAD
+## BAD: camelCase with @mixin syntax
 
 ```sass
-// camelCase with @mixin syntax
 @mixin respondTo($bp)
   @media (min-width: $bp)
     @content
 ```
 
-## GOOD
+## GOOD: kebab-case with = shorthand
 
 ```sass
-// kebab-case with = shorthand
 =flex-center
   display: flex
   align-items: center
   justify-content: center
 ```
 
-## GOOD
+## GOOD: kebab-case with @mixin syntax
 
 ```sass
-// kebab-case with @mixin syntax
 @mixin respond-to($bp)
   @media (min-width: $bp)
     @content
 ```
 
-## GOOD
+## GOOD: Single word
 
 ```sass
-// Single word
 =clearfix
   &::after
     content: ""
@@ -75,10 +68,9 @@ Enforce a naming pattern for mixin names in `@mixin` declarations. Default enfor
     clear: both
 ```
 
-## GOOD
+## GOOD: With numbers
 
 ```sass
-// With numbers
 =heading-2
   font-size: 24px
   font-weight: bold

@@ -11,114 +11,101 @@ functions should be accessed via `@use "sass:*"` namespaced modules.
 
 ---
 
-## BAD
+## BAD: Global adjust-color — should use color.adjust()
 
 ```sass
-// Global adjust-color — should use color.adjust()
 .link
   color: adjust-color($primary, $lightness: -10%)
 ```
 
-## BAD
+## BAD: Global darken — should use color.adjust()
 
 ```sass
-// Global darken — should use color.adjust()
 .btn
   background: darken($primary, 10%)
 ```
 
-## BAD
+## BAD: Global lighten — should use color.adjust()
 
 ```sass
-// Global lighten — should use color.adjust()
 .surface
   background: lighten($gray, 20%)
 ```
 
-## BAD
+## BAD: Global mix — should use color.mix()
 
 ```sass
-// Global mix — should use color.mix()
 .blend
   color: mix($black, $primary, 50%)
 ```
 
-## BAD
+## BAD: Global map-get — should use map.get()
 
 ```sass
-// Global map-get — should use map.get()
 .theme
   color: map-get($colors, primary)
 ```
 
-## BAD
+## BAD: Global str-index — should use string.index()
 
 ```sass
-// Global str-index — should use string.index()
 $pos: str-index("helvetica", "vet")
 ```
 
-## BAD
+## BAD: Global unitless — should use math.is-unitless()
 
 ```sass
-// Global unitless — should use math.is-unitless()
 @function to-rem($val)
   @if unitless($val)
     @return $val * 1px
   @return $val
 ```
 
-## BAD
+## BAD: Global percentage — should use math.percentage()
 
 ```sass
-// Global percentage — should use math.percentage()
 .col-half
   width: percentage(0.5)
 ```
 
-## GOOD
+## GOOD: Namespaced color functions
 
 ```sass
-// Namespaced color functions
 @use "sass:color"
 
 .link
   color: color.adjust($primary, $lightness: -10%)
 ```
 
-## GOOD
+## GOOD: Namespaced math functions
 
 ```sass
-// Namespaced math functions
 @use "sass:math"
 
 @function to-rem($px)
   @return math.div($px, 16) * 1rem
 ```
 
-## GOOD
+## GOOD: Namespaced map functions
 
 ```sass
-// Namespaced map functions
 @use "sass:map"
 
 .theme
   color: map.get($colors, primary)
 ```
 
-## GOOD
+## GOOD: Namespaced list functions
 
 ```sass
-// Namespaced list functions
 @use "sass:list"
 
 $first: list.nth($items, 1)
 ```
 
-## GOOD
+## GOOD: User-defined global functions are fine
 
 ```sass
-// User-defined global functions are fine
 @function spacing($multiplier)
   @return $multiplier * 8px
 

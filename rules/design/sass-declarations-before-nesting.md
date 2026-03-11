@@ -11,20 +11,18 @@ declarations, then nested rules.
 
 ---
 
-## BAD
+## BAD: Nested rule before declaration
 
 ```sass
-// Nested rule before declaration
 .card
   .title
     font-weight: bold
   padding: 16px
 ```
 
-## BAD
+## BAD: Mixed ordering
 
 ```sass
-// Mixed ordering
 .nav
   color: white
   .item
@@ -32,30 +30,27 @@ declarations, then nested rules.
   background: navy
 ```
 
-## BAD
+## BAD: Pseudo-selector nesting before declaration
 
 ```sass
-// Pseudo-selector nesting before declaration
 .link
   &:hover
     text-decoration: underline
   color: blue
 ```
 
-## BAD
+## BAD: Parent selector nesting before declaration
 
 ```sass
-// Parent selector nesting before declaration
 .btn
   &--primary
     background: blue
   padding: 8px 16px
 ```
 
-## GOOD
+## GOOD: Declarations before nested rules
 
 ```sass
-// Declarations before nested rules
 .card
   padding: 16px
   background: white
@@ -67,10 +62,9 @@ declarations, then nested rules.
     line-height: 1.5
 ```
 
-## GOOD
+## GOOD: Full ordering: extends → mixins → declarations → nested
 
 ```sass
-// Full ordering: extends → mixins → declarations → nested
 .card
   @extend %rounded
   +shadow(2)
@@ -81,10 +75,9 @@ declarations, then nested rules.
     font-weight: bold
 ```
 
-## GOOD
+## GOOD: Pseudo-selectors after declarations
 
 ```sass
-// Pseudo-selectors after declarations
 .link
   color: blue
   text-decoration: none
@@ -96,10 +89,9 @@ declarations, then nested rules.
     outline: 2px solid blue
 ```
 
-## GOOD
+## GOOD: BEM modifier after declarations
 
 ```sass
-// BEM modifier after declarations
 .btn
   padding: 8px 16px
   border: none

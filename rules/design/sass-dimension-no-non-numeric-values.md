@@ -13,50 +13,44 @@ in Sass math operations. Use multiplication by a unit literal
 
 ---
 
-## BAD
+## BAD: String concatenation with addition produces a string, not a number
 
 ```sass
-// String concatenation with addition produces a string, not a number
 .box
   width: $n + "px"
 ```
 
-## BAD
+## BAD: Interpolation to build a dimension — result is a string
 
 ```sass
-// Interpolation to build a dimension — result is a string
 .container
   max-width: #{$column-count * 80}px
 ```
 
-## BAD
+## BAD: String concatenation with em unit
 
 ```sass
-// String concatenation with em unit
 .heading
   font-size: $scale-factor + "em"
 ```
 
-## BAD
+## BAD: String concatenation with rem unit
 
 ```sass
-// String concatenation with rem unit
 .body
   margin-top: $spacing-value + "rem"
 ```
 
-## BAD
+## BAD: Interpolation with percentage unit
 
 ```sass
-// Interpolation with percentage unit
 .progress
   width: #{$ratio * 100}%
 ```
 
-## BAD
+## BAD: Inside a mixin argument
 
 ```sass
-// Inside a mixin argument
 =responsive-width($count)
   width: #{$count * 120}px
 
@@ -64,62 +58,55 @@ in Sass math operations. Use multiplication by a unit literal
   +responsive-width(3)
 ```
 
-## BAD
+## BAD: Inside a function return value
 
 ```sass
-// Inside a function return value
 @use "sass:math"
 
 @function to-rem($px)
   @return math.div($px, 16) + "rem"
 ```
 
-## GOOD
+## GOOD: Multiplication by a unit literal — produces a real dimension
 
 ```sass
-// Multiplication by a unit literal — produces a real dimension
 .box
   width: $n * 1px
 ```
 
-## GOOD
+## GOOD: Division then multiplication by unit
 
 ```sass
-// Division then multiplication by unit
 @use "sass:math"
 
 .body
   font-size: math.div($base-size, 16) * 1rem
 ```
 
-## GOOD
+## GOOD: Multiplication with em
 
 ```sass
-// Multiplication with em
 .heading
   font-size: $scale-factor * 1em
 ```
 
-## GOOD
+## GOOD: Multiplication with percentage
 
 ```sass
-// Multiplication with percentage
 .progress
   width: $ratio * 100%
 ```
 
-## GOOD
+## GOOD: Plain string concatenation that is NOT a dimension
 
 ```sass
-// Plain string concatenation that is NOT a dimension
 .greeting
   content: "hello" + " world"
 ```
 
-## GOOD
+## GOOD: Direct assignment of a dimension literal
 
 ```sass
-// Direct assignment of a dimension literal
 $padding: 16px
 $gutter: 1.5rem
 
@@ -128,19 +115,17 @@ $gutter: 1.5rem
   margin-bottom: $gutter
 ```
 
-## GOOD
+## GOOD: Arithmetic between two dimensioned values is fine
 
 ```sass
-// Arithmetic between two dimensioned values is fine
 .wrapper
   width: $total-width - $sidebar-width
   padding: $base-padding + 4px
 ```
 
-## GOOD
+## GOOD: Interpolation in selectors or property names is fine
 
 ```sass
-// Interpolation in selectors or property names is fine
 .col-#{$i}
   flex: 0 0 $i * 1%
 ```

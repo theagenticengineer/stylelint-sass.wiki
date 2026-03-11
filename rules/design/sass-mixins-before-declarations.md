@@ -15,28 +15,25 @@ mixin outputs are clearly separated from local overrides.
 
 ---
 
-## BAD
+## BAD: +include after declaration
 
 ```sass
-// +include after declaration
 .card
   padding: 16px
   +rounded
 ```
 
-## BAD
+## BAD: @include after declaration
 
 ```sass
-// @include after declaration
 .card
   padding: 16px
   @include rounded
 ```
 
-## BAD
+## BAD: Mixin between declarations
 
 ```sass
-// Mixin between declarations
 .hero
   display: flex
   +respond-to(md)
@@ -44,30 +41,27 @@ mixin outputs are clearly separated from local overrides.
   color: white
 ```
 
-## BAD
+## BAD: Multiple mixins, some after declarations
 
 ```sass
-// Multiple mixins, some after declarations
 .btn
   +reset
   background: blue
   +hover-state
 ```
 
-## GOOD
+## GOOD: Mixins before declarations
 
 ```sass
-// Mixins before declarations
 .card
   +rounded
   padding: 16px
   background: white
 ```
 
-## GOOD
+## GOOD: Multiple mixins before declarations
 
 ```sass
-// Multiple mixins before declarations
 .btn
   +reset
   +hover-state
@@ -75,20 +69,18 @@ mixin outputs are clearly separated from local overrides.
   padding: 8px
 ```
 
-## GOOD
+## GOOD: @include syntax before declarations
 
 ```sass
-// @include syntax before declarations
 .card
   @include rounded
   @include shadow(2)
   padding: 16px
 ```
 
-## GOOD (with `ignore: ["respond-to"]`)
+## GOOD (with `ignore: ["respond-to"]`): Responsive mixin wrapping @content is exempt
 
 ```sass
-// Responsive mixin wrapping @content is exempt
 .grid
   +flex-layout
   display: grid
@@ -97,10 +89,9 @@ mixin outputs are clearly separated from local overrides.
     grid-template-columns: repeat(2, 1fr)
 ```
 
-## GOOD
+## GOOD: Only mixins, no declarations
 
 ```sass
-// Only mixins, no declarations
 .icon
   +size(24px)
   +center

@@ -10,52 +10,46 @@ Enforce a naming pattern for `%placeholder` selectors. Default enforces `kebab-c
 
 ---
 
-## BAD (default: kebab-case)
+## BAD: camelCase
 
 ```sass
-// camelCase
 %visuallyHidden
   position: absolute
 ```
 
-## BAD
+## BAD: snake_case
 
 ```sass
-// snake_case
 %visually_hidden
   position: absolute
 ```
 
-## BAD
+## BAD: PascalCase
 
 ```sass
-// PascalCase
 %VisuallyHidden
   position: absolute
 ```
 
-## BAD
+## BAD: Starting with uppercase
 
 ```sass
-// Starting with uppercase
 %Hidden
   display: none
 ```
 
-## GOOD
+## GOOD: kebab-case
 
 ```sass
-// kebab-case
 %visually-hidden
   position: absolute
   width: 1px
   height: 1px
 ```
 
-## GOOD
+## GOOD: Single word
 
 ```sass
-// Single word
 %clearfix
   &::after
     content: ""
@@ -63,10 +57,9 @@ Enforce a naming pattern for `%placeholder` selectors. Default enforces `kebab-c
     clear: both
 ```
 
-## GOOD
+## GOOD: Multiple words
 
 ```sass
-// Multiple words
 %reset-list
   margin: 0
   padding: 0

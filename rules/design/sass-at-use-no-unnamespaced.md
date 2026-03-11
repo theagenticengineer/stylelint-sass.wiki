@@ -11,61 +11,54 @@ system and risking name collisions — the same problem `@import` had.
 
 ---
 
-## BAD
+## BAD: @use with as * dumps everything into global scope
 
 ```sass
-// @use with as * dumps everything into global scope
 @use "variables" as *
 ```
 
-## BAD
+## BAD: @use built-in module with as *
 
 ```sass
-// @use built-in module with as *
 @use "sass:math" as *
 ```
 
-## BAD
+## BAD: @use with config and as *
 
 ```sass
-// @use with config and as *
 @use "config" as * with ($primary: #036)
 ```
 
-## GOOD
+## GOOD: @use with default namespace
 
 ```sass
-// @use with default namespace
 @use "variables"
 
 .link
   color: variables.$primary
 ```
 
-## GOOD
+## GOOD: @use with explicit short namespace
 
 ```sass
-// @use with explicit short namespace
 @use "variables" as vars
 
 .link
   color: vars.$primary
 ```
 
-## GOOD
+## GOOD: @use built-in with default namespace
 
 ```sass
-// @use built-in with default namespace
 @use "sass:math"
 
 .half
   width: math.div($width, 2)
 ```
 
-## GOOD
+## GOOD: @use with explicit namespace for built-in
 
 ```sass
-// @use with explicit namespace for built-in
 @use "sass:color" as c
 
 .link
@@ -73,17 +66,15 @@ system and risking name collisions — the same problem `@import` had.
     color: c.adjust($primary, $lightness: -10%)
 ```
 
-## GOOD
+## GOOD: @forward with as * IS allowed (re-exporting is different)
 
 ```sass
-// @forward with as * IS allowed (re-exporting is different)
 @forward "tokens" as *
 ```
 
-## GOOD
+## GOOD: Multiple namespaced @use
 
 ```sass
-// Multiple namespaced @use
 @use "sass:math"
 @use "sass:color"
 @use "sass:map"

@@ -15,46 +15,41 @@ Duplicate declarations silently override, making values unpredictable.
 
 ---
 
-## BAD
+## BAD: Duplicate at root scope
 
 ```sass
-// Duplicate at root scope
 $color: red
 $color: blue
 ```
 
-## BAD
+## BAD: Duplicate inside same rule block
 
 ```sass
-// Duplicate inside same rule block
 .component
   $size: 16px
   $size: 20px
   font-size: $size
 ```
 
-## BAD
+## BAD: Duplicate across declarations in same scope
 
 ```sass
-// Duplicate across declarations in same scope
 $spacing: 8px
 $primary: blue
 $spacing: 12px
 ```
 
-## GOOD
+## GOOD: Unique variable names
 
 ```sass
-// Unique variable names
 $spacing-sm: 4px
 $spacing-md: 8px
 $spacing-lg: 16px
 ```
 
-## GOOD
+## GOOD: Same name in different scopes
 
 ```sass
-// Same name in different scopes
 $color: red
 
 .component
@@ -62,18 +57,16 @@ $color: red
   color: $color
 ```
 
-## GOOD (with `ignoreDefaults: true`)
+## GOOD (with `ignoreDefaults: true`): !default re-declaration is a pattern used for configuration
 
 ```sass
-// !default re-declaration is a pattern used for configuration
 $primary: blue !default
 $primary: red
 ```
 
-## GOOD (with `ignoreInside: ["if-else"]`)
+## GOOD (with `ignoreInside: ["if-else"]`): Conditional assignment
 
 ```sass
-// Conditional assignment
 $theme: light
 
 @if $theme == dark
@@ -82,10 +75,9 @@ $theme: light
   $bg: #fff
 ```
 
-## GOOD
+## GOOD: Different variables
 
 ```sass
-// Different variables
 $font-family: sans-serif
 $font-size: 16px
 $font-weight: 400

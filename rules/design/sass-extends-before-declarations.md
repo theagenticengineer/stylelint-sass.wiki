@@ -11,48 +11,43 @@ making it clear what base styles are inherited vs. overridden.
 
 ---
 
-## BAD
+## BAD: @extend after declaration
 
 ```sass
-// @extend after declaration
 .alert
   color: red
   @extend %message-base
 ```
 
-## BAD
+## BAD: @extend between declarations
 
 ```sass
-// @extend between declarations
 .card
   display: flex
   @extend %rounded
   padding: 16px
 ```
 
-## BAD
+## BAD: Multiple @extends, some after declarations
 
 ```sass
-// Multiple @extends, some after declarations
 .btn-primary
   @extend %btn-base
   background: blue
   @extend %text-white
 ```
 
-## GOOD
+## GOOD: @extend before all declarations
 
 ```sass
-// @extend before all declarations
 .alert
   @extend %message-base
   color: red
 ```
 
-## GOOD
+## GOOD: Multiple @extends before declarations
 
 ```sass
-// Multiple @extends before declarations
 .btn-primary
   @extend %btn-base
   @extend %text-white
@@ -60,10 +55,9 @@ making it clear what base styles are inherited vs. overridden.
   padding: 8px 16px
 ```
 
-## GOOD
+## GOOD: @extend before declarations and nesting
 
 ```sass
-// @extend before declarations and nesting
 .card
   @extend %rounded
   padding: 16px
@@ -73,10 +67,9 @@ making it clear what base styles are inherited vs. overridden.
     font-weight: bold
 ```
 
-## GOOD
+## GOOD: Rule with only @extend (no declarations)
 
 ```sass
-// Rule with only @extend (no declarations)
 .sr-only
   @extend %visually-hidden
 ```

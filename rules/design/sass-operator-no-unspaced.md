@@ -12,132 +12,116 @@ or a variable name).
 
 ---
 
-## BAD
+## BAD: Unspaced addition
 
 ```sass
-// Unspaced addition
 .box
   width: $a+$b
 ```
 
-## BAD
+## BAD: Unspaced subtraction
 
 ```sass
-// Unspaced subtraction
 .box
   width: $total-$padding
 ```
 
-## BAD
+## BAD: Unspaced multiplication
 
 ```sass
-// Unspaced multiplication
 .grid
   width: $columns*$col-width
 ```
 
-## BAD
+## BAD: Unspaced division (math.div not needed for check)
 
 ```sass
-// Unspaced division (math.div not needed for check)
 .half
   width: $width/2
 ```
 
-## BAD
+## BAD: Unspaced modulo
 
 ```sass
-// Unspaced modulo
 .alt-row
   @if $index%2==0
     background: $gray
 ```
 
-## BAD
+## BAD: Unspaced comparison
 
 ```sass
-// Unspaced comparison
 @if $size>10
   font-size: 14px
 ```
 
-## BAD
+## BAD: Unspaced equality
 
 ```sass
-// Unspaced equality
 @if $theme=="dark"
   background: #111
 ```
 
-## BAD
+## BAD: Partially spaced
 
 ```sass
-// Partially spaced
 .box
   margin: $a +$b
 ```
 
-## GOOD
+## GOOD: Spaced addition
 
 ```sass
-// Spaced addition
 .box
   width: $a + $b
 ```
 
-## GOOD
+## GOOD: Spaced subtraction
 
 ```sass
-// Spaced subtraction
 .box
   width: $total - $padding
 ```
 
-## GOOD
+## GOOD: Spaced multiplication
 
 ```sass
-// Spaced multiplication
 .grid
   width: $columns * $col-width
 ```
 
-## GOOD
+## GOOD: math.div (modern Sass)
 
 ```sass
-// math.div (modern Sass)
 @use "sass:math"
 
 .half
   width: math.div($width, 2)
 ```
 
-## GOOD
+## GOOD: Spaced comparison
 
 ```sass
-// Spaced comparison
 @if $size > 10
   font-size: 14px
 ```
 
-## GOOD
+## GOOD: Negative numbers (unary minus is fine)
 
 ```sass
-// Negative numbers (unary minus is fine)
 .offset
   margin-left: -$spacing
 ```
 
-## GOOD
+## GOOD: Minus in property value (not an operator)
 
 ```sass
-// Minus in property value (not an operator)
 .animation
   transition: all 0.3s ease-in-out
 ```
 
-## GOOD
+## GOOD: Minus in variable name (not an operator)
 
 ```sass
-// Minus in variable name (not an operator)
 $font-size-sm: 12px
 ```

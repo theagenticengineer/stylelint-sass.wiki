@@ -8,75 +8,82 @@ truthiness checks already handle `null` implicitly.
 
 ---
 
-## BAD
+## BAD: unnecessary != null check
 
 ```sass
-// unnecessary != null check; use @if $x instead
 @if $x != null
   color: red
 ```
 
+## BAD: comparing to null instead of truthiness check
+
 ```sass
-// use @if not $x instead of comparing to null
 @if $x == null
   @warn "x is not set"
 ```
 
+## BAD: verbose null guard on a realistic variable
+
 ```sass
-// verbose null guard on a realistic variable
 @if $color != null
   background-color: $color
 @else
   background-color: transparent
 ```
 
+## BAD: verbose null guard on a map variable
+
 ```sass
-// verbose null guard on a map variable
 @if $map != null
   $value: map-get($map, key)
   font-size: $value
 ```
 
+## BAD: reversed operand order is equally unnecessary
+
 ```sass
-// reversed operand order is equally unnecessary
 @if null != $x
   display: block
 ```
 
-## GOOD
+## GOOD: truthiness check — already false when $x is null
 
 ```sass
-// truthiness check — already false when $x is null
 @if $x
   color: red
 ```
 
+## GOOD: falsy check — covers null without explicit comparison
+
 ```sass
-// falsy check — covers null without explicit comparison
 @if not $x
   @warn "x is not set"
 ```
 
+## GOOD: explicit false check is a different intent, not flagged
+
 ```sass
-// explicit false check is a different intent, not flagged
 @if $x == false
   @error "x was explicitly set to false"
 ```
 
+## GOOD: numeric comparison, not a null check
+
 ```sass
-// numeric comparison, not a null check
 @if $x > 0
   margin-top: $x
 ```
 
+## GOOD: boolean combination using truthiness
+
 ```sass
-// boolean combination using truthiness
 @if $x and $y
   border: 1px solid $x
 ```
 
+## GOOD: type check — not a null comparison
+
 ```sass
-// type check — not a null comparison
 @if type-of($x) == "number"
   font-size: $x * 1px
 ```

@@ -10,10 +10,9 @@ definitions silently override the first, making behavior unpredictable.
 
 ---
 
-## BAD
+## BAD: Duplicate mixin at root scope
 
 ```sass
-// Duplicate mixin at root scope
 =button
   padding: 8px 16px
   border: none
@@ -23,10 +22,9 @@ definitions silently override the first, making behavior unpredictable.
   border-radius: 4px
 ```
 
-## BAD
+## BAD: Duplicate with = shorthand
 
 ```sass
-// Duplicate with = shorthand
 =reset
   margin: 0
 
@@ -35,10 +33,9 @@ definitions silently override the first, making behavior unpredictable.
   padding: 0
 ```
 
-## BAD
+## BAD: Duplicate using @mixin syntax
 
 ```sass
-// Duplicate using @mixin syntax
 @mixin card
   border: 1px solid #ccc
 
@@ -47,10 +44,9 @@ definitions silently override the first, making behavior unpredictable.
   border-radius: 8px
 ```
 
-## BAD
+## BAD: Duplicate with different parameters (still same name)
 
 ```sass
-// Duplicate with different parameters (still same name)
 =spacing($size)
   padding: $size
 
@@ -58,10 +54,9 @@ definitions silently override the first, making behavior unpredictable.
   padding: $size
 ```
 
-## GOOD
+## GOOD: Unique mixin names
 
 ```sass
-// Unique mixin names
 =button-base
   padding: 8px 16px
   border: none
@@ -72,10 +67,9 @@ definitions silently override the first, making behavior unpredictable.
   color: white
 ```
 
-## GOOD
+## GOOD: Same name in different scopes (file-level vs namespaced via @use)
 
 ```sass
-// Same name in different scopes (file-level vs namespaced via @use)
 // In _buttons.sass:
 =reset
   all: unset
@@ -85,10 +79,9 @@ definitions silently override the first, making behavior unpredictable.
   margin: 0
 ```
 
-## GOOD
+## GOOD: Single mixin definition
 
 ```sass
-// Single mixin definition
 @mixin respond-to($bp)
   @media (min-width: $bp)
     @content

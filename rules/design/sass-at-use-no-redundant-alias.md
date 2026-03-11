@@ -12,101 +12,89 @@ noise without changing behavior.
 
 ---
 
-## BAD
+## BAD: alias matches filename — redundant
 
 ```sass
-// alias matches filename — redundant
 @use "colors" as colors
 ```
 
-## BAD
+## BAD: alias matches last path segment — redundant
 
 ```sass
-// alias matches last path segment — redundant
 @use "src/utils/helpers" as helpers
 ```
 
-## BAD
+## BAD: alias matches built-in module name — redundant
 
 ```sass
-// alias matches built-in module name — redundant
 @use "sass:math" as math
 ```
 
-## BAD
+## BAD: another built-in with redundant alias
 
 ```sass
-// another built-in with redundant alias
 @use "sass:color" as color
 ```
 
-## BAD
+## BAD: alias matches filename without leading underscore — redundant
 
 ```sass
-// alias matches filename without leading underscore — redundant
 @use "_variables" as variables
 ```
 
-## GOOD
+## GOOD: no alias, uses default namespace
 
 ```sass
-// no alias, uses default namespace
 @use "colors"
 
 .link
   color: colors.$primary
 ```
 
-## GOOD
+## GOOD: short alias, different from default namespace
 
 ```sass
-// short alias, different from default namespace
 @use "colors" as c
 
 .link
   color: c.$primary
 ```
 
-## GOOD
+## GOOD: built-in with default namespace
 
 ```sass
-// built-in with default namespace
 @use "sass:math"
 
 .half
   width: math.div($width, 2)
 ```
 
-## GOOD
+## GOOD: built-in with short alias
 
 ```sass
-// built-in with short alias
 @use "sass:math" as m
 
 .half
   width: m.div($width, 2)
 ```
 
-## GOOD
+## GOOD: alias differs from default namespace
 
 ```sass
-// alias differs from default namespace
 @use "variables" as vars
 
 .link
   color: vars.$primary
 ```
 
-## GOOD
+## GOOD: unnamespaced — separate rule (at-use-no-unnamespaced) handles this
 
 ```sass
-// unnamespaced — separate rule (at-use-no-unnamespaced) handles this
 @use "colors" as *
 ```
 
-## GOOD
+## GOOD: @forward is NOT flagged — different semantics
 
 ```sass
-// @forward is NOT flagged — different semantics
 @forward "colors" as colors
 ```

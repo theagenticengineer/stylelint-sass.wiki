@@ -12,48 +12,42 @@ never appears literally in the source.
 
 ---
 
-## BAD
+## BAD: Union with hyphen — .nav-item can't be found via search
 
 ```sass
-// Union with hyphen — .nav-item can't be found via search
 .nav
   &-item
     display: inline-block
 ```
 
-## BAD
+## BAD: Union with underscore — .card_header is unsearchable
 
 ```sass
-// Union with underscore — .card_header is unsearchable
 .card
   &_header
     font-weight: bold
 ```
 
-## BAD
+## BAD: CamelCase concatenation — .btnPrimary is unsearchable
 
 ```sass
-// CamelCase concatenation — .btnPrimary is unsearchable
 .btn
   &Primary
     background: blue
 ```
 
-## BAD
+## BAD: BEM modifier — .btn--disabled is unsearchable
 
 ```sass
-// BEM modifier — .btn--disabled is unsearchable
 .btn
   &--disabled
     opacity: 0.5
     pointer-events: none
 ```
 
-## BAD
+## BAD: Deep nesting compounds the problem — Produces .nav-list-item
 
 ```sass
-// Deep nesting compounds the problem
-// Produces .nav-list-item — completely opaque
 .nav
   &-list
     margin: 0
@@ -61,55 +55,49 @@ never appears literally in the source.
       display: inline
 ```
 
-## GOOD
+## GOOD: Descendant selector — & is followed by a space
 
 ```sass
-// Descendant selector — & is followed by a space
 .nav
   & .item
     display: inline-block
 ```
 
-## GOOD
+## GOOD: Compound selector — appends a class, not a string
 
 ```sass
-// Compound selector — appends a class, not a string
 .btn
   &.is-active
     background: green
 ```
 
-## GOOD
+## GOOD: Pseudo-class — not concatenation
 
 ```sass
-// Pseudo-class — not concatenation
 .link
   &:hover
     text-decoration: underline
 ```
 
-## GOOD
+## GOOD: Pseudo-element — not concatenation
 
 ```sass
-// Pseudo-element — not concatenation
 .icon
   &::before
     content: ""
     display: block
 ```
 
-## GOOD
+## GOOD: Standalone class — the name is searchable as-is
 
 ```sass
-// Standalone class — the name is searchable as-is
 .nav-item
   display: inline-block
 ```
 
-## GOOD
+## GOOD: Adjacent sibling combinator — not concatenation
 
 ```sass
-// Adjacent sibling combinator — not concatenation
 .card
   & + .card
     margin-top: 16px

@@ -11,102 +11,86 @@ about where members come from.
 
 ---
 
-## BAD
+## BAD: Duplicate @use of the same module
 
 ```sass
-// Duplicate @use of the same module
 @use "variables"
 @use "mixins"
 @use "variables"
 ```
 
-## BAD
+## BAD: Duplicate @forward of the same module
 
 ```sass
-// Duplicate @forward of the same module
 @forward "colors"
 @forward "typography"
 @forward "colors"
 ```
 
-## BAD
+## BAD: Duplicate @import of the same file
 
 ```sass
-// Duplicate @import of the same file
 @import "legacy/helpers"
 @import "legacy/grid"
 @import "legacy/helpers"
 ```
 
-## BAD
+## BAD: Same module with different aliases is still a duplicate load
 
 ```sass
-// Same module with different aliases is still a duplicate load
 @use "colors" as c
 @use "colors" as clr
 ```
 
-## BAD
+## BAD: Same module with and without file extension
 
 ```sass
-// Same module with and without file extension
 @use "variables"
 @use "variables.sass"
 ```
 
-## BAD
+## BAD: Duplicate built-in module load
 
 ```sass
-// Duplicate built-in module load
 @use "sass:math"
 @use "sass:color"
 @use "sass:math"
 ```
 
-## GOOD
+## GOOD: Different modules loaded once each
 
 ```sass
-// Different modules loaded once each
 @use "sass:math"
 @use "sass:color"
 @use "variables"
 @use "mixins"
 ```
 
-## GOOD
+## GOOD: @use and @forward of the same module — different purposes
 
 ```sass
-// @use and @forward of the same module — different purposes
 @use "colors" as c
 @forward "colors"
 ```
 
-## GOOD
+## GOOD: Same filename in different directories — distinct modules
 
 ```sass
-// Same filename in different directories — distinct modules
 @use "base/reset"
 @use "utils/reset"
 ```
 
-## GOOD
+## GOOD: Multiple distinct @use statements
 
 ```sass
-// Multiple distinct @use statements
 @use "sass:math"
 @use "variables" as vars
 @use "mixins" as mx
 @use "config"
 ```
 
-## GOOD
+## GOOD: @use with with() configuration
 
 ```sass
-// @use with with() configuration
-// NOTE: even if a bare @use of the same module exists in another
-// file, a with() clause makes the load unique to this entry point.
-// However, two @use of the same module in the SAME file — one bare
-// and one with with() — is still flagged because Sass itself errors
-// on that.
 @use "config" with ($primary: #036, $border-radius: 4px)
 ```

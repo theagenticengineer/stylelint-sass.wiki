@@ -11,46 +11,41 @@ pseudo-classes/elements produces the same output as omitting it.
 
 ---
 
-## BAD
+## BAD: Redundant & with descendant
 
 ```sass
-// Redundant & with descendant
 .parent
   & .child
     color: red
 ```
 
-## BAD
+## BAD: Redundant & with child combinator (space after &)
 
 ```sass
-// Redundant & with child combinator (space after &)
 .parent
   & > .child
     color: red
 ```
 
-## BAD
+## BAD: Redundant & before element selector
 
 ```sass
-// Redundant & before element selector
 .nav
   & li
     display: inline
 ```
 
-## GOOD
+## GOOD: No & needed — simple nesting
 
 ```sass
-// No & needed — simple nesting
 .parent
   .child
     color: red
 ```
 
-## GOOD
+## GOOD: & for concatenation (BEM)
 
 ```sass
-// & for concatenation (BEM)
 .btn
   &--primary
     background: blue
@@ -59,10 +54,9 @@ pseudo-classes/elements produces the same output as omitting it.
     margin-right: 8px
 ```
 
-## GOOD
+## GOOD: & for pseudo-class
 
 ```sass
-// & for pseudo-class
 .link
   &:hover
     text-decoration: underline
@@ -71,38 +65,34 @@ pseudo-classes/elements produces the same output as omitting it.
     outline: 2px solid blue
 ```
 
-## GOOD
+## GOOD: & for pseudo-element
 
 ```sass
-// & for pseudo-element
 .icon
   &::before
     content: ""
     display: block
 ```
 
-## GOOD
+## GOOD: & in compound selector
 
 ```sass
-// & in compound selector
 .card
   &.is-active
     border-color: blue
 ```
 
-## GOOD
+## GOOD: & after another selector (parent reference in non-first position)
 
 ```sass
-// & after another selector (parent reference in non-first position)
 .child
   .parent &
     color: red
 ```
 
-## GOOD
+## GOOD: & at root of @at-root
 
 ```sass
-// & at root of @at-root
 .component
   @at-root #{&}-wrapper
     display: block

@@ -10,85 +10,74 @@ Enforce a naming pattern for `$variable` declarations. Default enforces `kebab-c
 
 ---
 
-## BAD (default: kebab-case)
+## BAD: camelCase
 
 ```sass
-// camelCase
 $fontSize: 16px
 ```
 
-## BAD
+## BAD: snake_case
 
 ```sass
-// snake_case
 $font_size: 16px
 ```
 
-## BAD
+## BAD: PascalCase
 
 ```sass
-// PascalCase
 $FontSize: 16px
 ```
 
-## BAD
+## BAD: SCREAMING_CASE
 
 ```sass
-// SCREAMING_CASE
 $FONT_SIZE: 16px
 ```
 
-## BAD
+## BAD: Starting with number
 
 ```sass
-// Starting with number
 $1st-color: red
 ```
 
-## BAD
+## BAD: Double hyphens
 
 ```sass
-// Double hyphens
 $font--size: 16px
 ```
 
-## BAD
+## BAD: Inside a rule
 
 ```sass
-// Inside a rule
 .component
   $myColor: blue
   color: $myColor
 ```
 
-## GOOD
+## GOOD: kebab-case
 
 ```sass
-// kebab-case
 $font-size: 16px
 $primary-color: #036
 $border-radius-sm: 4px
 ```
 
-## GOOD
+## GOOD: Single word
 
 ```sass
-// Single word
 $spacing: 8px
 ```
 
-## GOOD
+## GOOD: Variable with number
 
 ```sass
-// Variable with number
 $heading-2: 24px
 $z-index-100: 100
 ```
 
-## GOOD
+## GOOD: Inside a rule
 
 ```sass
-// Inside a rule
 .component
   $local-color: blue
   color: $local-color

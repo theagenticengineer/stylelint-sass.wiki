@@ -19,85 +19,75 @@ via design tokens for consistency and maintainability.
 
 ---
 
-## BAD
+## BAD: Hex in property
 
 ```sass
-// Hex in property
 .header
   background: #336699
 ```
 
-## BAD
+## BAD: Named color in property
 
 ```sass
-// Named color in property
 .error
   color: red
 ```
 
-## BAD
+## BAD: Short hex in property
 
 ```sass
-// Short hex in property
 .link
   color: #036
 ```
 
-## BAD
+## BAD: rgb() in property
 
 ```sass
-// rgb() in property
 .overlay
   background: rgb(0, 0, 0)
 ```
 
-## BAD
+## BAD: hsl() in property
 
 ```sass
-// hsl() in property
 .accent
   color: hsl(210, 100%, 50%)
 ```
 
-## BAD
+## BAD: rgba() in property
 
 ```sass
-// rgba() in property
 .modal-backdrop
   background: rgba(0, 0, 0, 0.5)
 ```
 
-## BAD
+## BAD: Color in shorthand
 
 ```sass
-// Color in shorthand
 .card
   border: 1px solid #ccc
 ```
 
-## GOOD
+## GOOD: Variable reference
 
 ```sass
-// Variable reference
 $primary: #036
 
 .link
   color: $primary
 ```
 
-## GOOD
+## GOOD: Color in variable declaration (allowInVariables: true)
 
 ```sass
-// Color in variable declaration (allowInVariables: true)
 $error-color: red
 $primary: #336699
 $overlay-bg: rgba(0, 0, 0, 0.5)
 ```
 
-## GOOD
+## GOOD: Allowed color keywords
 
 ```sass
-// Allowed color keywords
 .hidden
   color: transparent
 
@@ -108,10 +98,9 @@ $overlay-bg: rgba(0, 0, 0, 0.5)
   color: inherit
 ```
 
-## GOOD
+## GOOD: Namespaced color functions with variables
 
 ```sass
-// Namespaced color functions with variables
 @use "sass:color"
 
 $primary: #036
@@ -121,10 +110,9 @@ $primary: #036
     color: color.adjust($primary, $lightness: -10%)
 ```
 
-## GOOD
+## GOOD: Design token map
 
 ```sass
-// Design token map
 $colors: (primary: #036, secondary: #963, error: #c00)
 
 .alert

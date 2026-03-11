@@ -11,10 +11,9 @@ selector bloat in compiled CSS.
 
 ---
 
-## BAD
+## BAD: Extending a class
 
 ```sass
-// Extending a class
 .error
   color: red
 
@@ -22,43 +21,38 @@ selector bloat in compiled CSS.
   @extend .error
 ```
 
-## BAD
+## BAD: Extending an element
 
 ```sass
-// Extending an element
 .nav-item
   @extend a
 ```
 
-## BAD
+## BAD: Extending an ID
 
 ```sass
-// Extending an ID
 .widget
   @extend #main
 ```
 
-## BAD
+## BAD: Extending a compound selector
 
 ```sass
-// Extending a compound selector
 .btn-primary
   @extend .btn.large
 ```
 
-## BAD
+## BAD: Extending a class inside a nested rule
 
 ```sass
-// Extending a class inside a nested rule
 .card
   .header
     @extend .title
 ```
 
-## GOOD
+## GOOD: Extending a placeholder
 
 ```sass
-// Extending a placeholder
 %visually-hidden
   position: absolute
   width: 1px
@@ -70,10 +64,9 @@ selector bloat in compiled CSS.
   @extend %visually-hidden
 ```
 
-## GOOD
+## GOOD: Multiple placeholder extends
 
 ```sass
-// Multiple placeholder extends
 %reset-list
   margin: 0
   padding: 0
@@ -87,10 +80,9 @@ selector bloat in compiled CSS.
   @extend %inline-items
 ```
 
-## GOOD
+## GOOD: Placeholder extend inside nested rule
 
 ```sass
-// Placeholder extend inside nested rule
 %text-truncate
   overflow: hidden
   text-overflow: ellipsis

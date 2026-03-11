@@ -9,45 +9,40 @@ Disallow `@warn` statements. Warnings clutter build output and may indicate inco
 
 ---
 
-## BAD
+## BAD: @warn at root level
 
 ```sass
-// @warn at root level
 @warn "Deprecated stylesheet loaded"
 ```
 
-## BAD
+## BAD: @warn inside mixin
 
 ```sass
-// @warn inside mixin
 =old-clearfix
   @warn "Use modern clearfix instead"
   overflow: hidden
 ```
 
-## BAD
+## BAD: @warn inside function
 
 ```sass
-// @warn inside function
 @function to-rem($px)
   @warn "to-rem() is deprecated, use math.div()"
   @return $px / 16 * 1rem
 ```
 
-## BAD
+## BAD: @warn inside conditional
 
 ```sass
-// @warn inside conditional
 =spacing($size)
   @if $size == "small"
     @warn "Use 'sm' token instead of 'small'"
   padding: $size
 ```
 
-## GOOD
+## GOOD: No @warn anywhere
 
 ```sass
-// No @warn anywhere
 =clearfix
   &::after
     content: ""
@@ -55,19 +50,17 @@ Disallow `@warn` statements. Warnings clutter build output and may indicate inco
     clear: both
 ```
 
-## GOOD
+## GOOD: @error is allowed (different purpose)
 
 ```sass
-// @error is allowed (different purpose)
 @function require-unit($val)
   @if unitless($val)
     @error "Expected value with unit, got #{$val}"
   @return $val
 ```
 
-## GOOD
+## GOOD: @debug is allowed (separate rule)
 
 ```sass
-// @debug is allowed (separate rule)
 @debug "loaded theme"
 ```

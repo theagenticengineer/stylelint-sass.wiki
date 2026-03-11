@@ -10,58 +10,51 @@ Enforce a naming pattern for `@function` names. Default enforces `kebab-case`.
 
 ---
 
-## BAD (default: kebab-case)
+## BAD: camelCase
 
 ```sass
-// camelCase
 @function toRem($px)
   @return math.div($px, 16) * 1rem
 ```
 
-## BAD
+## BAD: snake_case
 
 ```sass
-// snake_case
 @function to_rem($px)
   @return math.div($px, 16) * 1rem
 ```
 
-## BAD
+## BAD: PascalCase
 
 ```sass
-// PascalCase
 @function ToRem($px)
   @return math.div($px, 16) * 1rem
 ```
 
-## BAD
+## BAD: Starting with underscore
 
 ```sass
-// Starting with underscore
 @function _private-helper($val)
   @return $val * 2
 ```
 
-## GOOD
+## GOOD: kebab-case
 
 ```sass
-// kebab-case
 @function to-rem($px)
   @return math.div($px, 16) * 1rem
 ```
 
-## GOOD
+## GOOD: Single word
 
 ```sass
-// Single word
 @function spacing($multiplier)
   @return $multiplier * 8px
 ```
 
-## GOOD
+## GOOD: With numbers
 
 ```sass
-// With numbers
 @function z-index-above($layer)
   @return map-get($z-layers, $layer) + 1
 ```

@@ -9,73 +9,65 @@ Disallow `@debug` statements. These are development helpers that should not ship
 
 ---
 
-## BAD
+## BAD: @debug with string
 
 ```sass
-// @debug with string
 $width: 100px
 @debug "width is #{$width}"
 ```
 
-## BAD
+## BAD: @debug with expression
 
 ```sass
-// @debug with expression
 $map: (a: 1, b: 2)
 @debug map-get($map, a)
 ```
 
-## BAD
+## BAD: @debug inside mixin
 
 ```sass
-// @debug inside mixin
 =responsive($bp)
   @debug "breakpoint: #{$bp}"
   @media (min-width: $bp)
     @content
 ```
 
-## BAD
+## BAD: @debug inside function
 
 ```sass
-// @debug inside function
 @function double($n)
   @debug $n * 2
   @return $n * 2
 ```
 
-## BAD
+## BAD: @debug nested inside rule
 
 ```sass
-// @debug nested inside rule
 .component
   @debug &
   color: red
 ```
 
-## GOOD
+## GOOD: No @debug anywhere
 
 ```sass
-// No @debug anywhere
 $width: 100px
 
 .container
   max-width: $width
 ```
 
-## GOOD
+## GOOD: @warn is allowed (separate rule)
 
 ```sass
-// @warn is allowed (separate rule)
 =deprecated-mixin
   @warn "This mixin is deprecated"
   display: block
 ```
 
-## GOOD
+## GOOD: @error is allowed
 
 ```sass
-// @error is allowed
 @function require-positive($n)
   @if $n < 0
     @error "Expected positive number, got #{$n}"

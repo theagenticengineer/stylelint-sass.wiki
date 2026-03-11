@@ -11,75 +11,65 @@ pollution and makes dependency tracking impossible.
 
 ---
 
-## BAD
+## BAD: Single @import
 
 ```sass
-// Single @import
 @import "variables"
 ```
 
-## BAD
+## BAD: @import with path
 
 ```sass
-// @import with path
 @import "utils/mixins"
 ```
 
-## BAD
+## BAD: @import with extension
 
 ```sass
-// @import with extension
 @import "theme.sass"
 ```
 
-## BAD
+## BAD: Multiple imports on separate lines
 
 ```sass
-// Multiple imports on separate lines
 @import "variables"
 @import "mixins"
 @import "base"
 ```
 
-## BAD
+## BAD: @import with url()
 
 ```sass
-// @import with url()
 @import url("https://fonts.googleapis.com/css?family=Roboto")
 ```
 
-## GOOD
+## GOOD: @use replaces @import
 
 ```sass
-// @use replaces @import
 @use "variables"
 ```
 
-## GOOD
+## GOOD: @use with namespace
 
 ```sass
-// @use with namespace
 @use "utils/mixins" as mx
 ```
 
-## GOOD
+## GOOD: @forward for re-exporting
 
 ```sass
-// @forward for re-exporting
 @forward "theme"
 ```
 
-## GOOD
+## GOOD: @use with configuration
 
 ```sass
-// @use with configuration
 @use "config" with ($primary: #036, $border-radius: 4px)
 ```
 
-## GOOD
+## GOOD: Multiple @use statements
 
 ```sass
-// Multiple @use statements
 @use "sass:math"
 @use "sass:color"
 @use "variables" as vars
